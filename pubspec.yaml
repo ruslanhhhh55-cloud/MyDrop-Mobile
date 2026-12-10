@@ -10,7 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   mobile_scanner: any
-  flutter_inappwebview: any
+  webview_flutter: any
 
 dev_dependencies:
   flutter_test:

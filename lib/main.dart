@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:webview_flutter/webview_flutter.dart';
 
 void main() {
-  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MaterialApp(
     debugShowCheckedModeBanner: false,
     home: QRScannerScreen(),
@@ -63,23 +62,32 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
   }
 }
 
-class WebAppScreen extends StatelessWidget {
+class WebAppScreen extends StatefulWidget {
   final String url;
   const WebAppScreen({super.key, required this.url});
+
+  @override
+  State<WebAppScreen> createState() => _WebAppScreenState();
+}
+
+class _WebAppScreenState extends State<WebAppScreen> {
+  late final WebViewController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setBackgroundColor(const Color(0xFF090D16))
+      ..loadRequest(Uri.parse(widget.url));
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF090D16),
       body: SafeArea(
-        child: InAppWebView(
-          initialUrlRequest: URLRequest(url: WebUri(url)),
-          initialSettings: InAppWebViewSettings(
-            javaScriptEnabled: true,
-            allowFileAccess: true,
-            allowContentAccess: true,
-          ),
-        ),
+        child: WebViewWidget(controller: controller),
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
@@ -95,3 +103,4 @@ class WebAppScreen extends StatelessWidget {
     );
   }
 }
+

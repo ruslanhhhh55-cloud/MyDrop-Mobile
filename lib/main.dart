@@ -103,14 +103,11 @@ class _WebAppScreenState extends State<WebAppScreen> {
   }
 
   Future<List<String>> _androidFilePicker(FileSelectorParams params) async {
-    final result = await FilePicker.pickFiles(allowMultiple: true);
-    if (result != null) {
-      return result.files
-          .where((f) => f.path != null)
-          .map((f) => Uri.file(f.path!).toString())
-          .toList();
-    }
-    return [];
+    final files = await FilePicker.pickFiles();
+    return files
+        .where((f) => f.path != null)
+        .map((f) => Uri.file(f.path!).toString())
+        .toList();
   }
 
   @override

@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
-import 'package:webview_flutter/webview_flutter.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MaterialApp(
     debugShowCheckedModeBanner: false,
     home: QRScannerScreen(),
   ));
 }
 
-// --- ЭКРАН 1: СКАНЕР QR-КОДА ---
 class QRScannerScreen extends StatefulWidget {
   const QRScannerScreen({super.key});
 
@@ -34,8 +34,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
           MobileScanner(
             onDetect: (capture) {
               if (isScanned) return;
-              final barcodes = capture.barcodes;
-              for (final barcode in barcodes) {
+              for (final barcode in capture.barcodes) {
                 final String? url = barcode.rawValue;
                 if (url != null && url.startsWith('http')) {
                   setState(() => isScanned = true);
@@ -64,33 +63,23 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
   }
 }
 
-// --- ЭКРАН 2: ВАШ ИНТЕРФЕЙС MYDROP ---
-class WebAppScreen extends StatefulWidget {
+class WebAppScreen extends StatelessWidget {
   final String url;
   const WebAppScreen({super.key, required this.url});
-
-  @override
-  State<WebAppScreen> createState() => _WebAppScreenState();
-}
-
-class _WebAppScreenState extends State<WebAppScreen> {
-  late final WebViewController controller;
-
-  @override
-  void initState() {
-    super.initState();
-    controller = WebViewController()
-      ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(const Color(0xFF090D16))
-      ..loadRequest(Uri.parse(widget.url));
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF090D16),
       body: SafeArea(
-        child: WebViewWidget(controller: controller),
+        child: InAppWebView(
+          initialUrlRequest: URLRequest(url: WebUri(url)),
+          initialSettings: InAppWebViewSettings(
+            javaScriptEnabled: true,
+            allowFileAccess: true,
+            allowContentAccess: true,
+          ),
+        ),
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {

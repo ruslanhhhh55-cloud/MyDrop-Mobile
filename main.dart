@@ -9,7 +9,6 @@ void main() {
   ));
 }
 
-// --- ЭКРАН 1: СКАНЕР QR-КОДА ---
 class QRScannerScreen extends StatefulWidget {
   const QRScannerScreen({super.key});
 
@@ -34,8 +33,7 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
           MobileScanner(
             onDetect: (capture) {
               if (isScanned) return;
-              final barcodes = capture.barcodes;
-              for (final barcode in barcodes) {
+              for (final barcode in capture.barcodes) {
                 final String? url = barcode.rawValue;
                 if (url != null && url.startsWith('http')) {
                   setState(() => isScanned = true);
@@ -64,7 +62,6 @@ class _QRScannerScreenState extends State<QRScannerScreen> {
   }
 }
 
-// --- ЭКРАН 2: ВАШ ИНТЕРФЕЙС MYDROP ---
 class WebAppScreen extends StatefulWidget {
   final String url;
   const WebAppScreen({super.key, required this.url});

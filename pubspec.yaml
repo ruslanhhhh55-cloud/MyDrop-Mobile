@@ -11,6 +11,9 @@ dependencies:
     sdk: flutter
   mobile_scanner: any
   webview_flutter: any
+  webview_flutter_android: any
+  url_launcher: any
+  file_picker: any
 
 dev_dependencies:
   flutter_test:

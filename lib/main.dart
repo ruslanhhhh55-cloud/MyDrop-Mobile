@@ -103,7 +103,7 @@ class _WebAppScreenState extends State<WebAppScreen> {
   }
 
   Future<List<String>> _androidFilePicker(FileSelectorParams params) async {
-    final result = await FilePicker.platform.pickFiles(allowMultiple: true);
+    final result = await FilePicker.pickFiles(allowMultiple: true);
     if (result != null) {
       return result.files
           .where((f) => f.path != null)
@@ -134,4 +134,3 @@ class _WebAppScreenState extends State<WebAppScreen> {
     );
   }
 }
-
